@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: dashboard/backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../tests/stock_prices.csv:/app/data/stock_prices.csv:ro
+    environment:
+      - DATA_CSV_PATH=/app/data/stock_prices.csv
+      - REPLAY_INTERVAL_MS=100
+      - DEFAULT_WINDOW_SIZE=252
+      - DEFAULT_ALPHA=0.05
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

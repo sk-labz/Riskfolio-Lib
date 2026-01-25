@@ -18,3 +18,6 @@ from .AuxFunctions import *
 from .DBHT import *
 from .OwaWeights import *
 from .GerberStatistic import *
+from .StreamingRiskFunctions import *
+from .StreamingCovariance import *
+from .StreamingPortfolio import *
